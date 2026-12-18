@@ -1,0 +1,246 @@
+/* Camadas de brilho holográfico */
+.camada-foil,
+.camada-textura,
+.camada-reflexo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 15px;
+}
+
+.camada-textura {
+  z-index: 2;
+  opacity: 0;
+}
+
+.camada-foil {
+  z-index: 3;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.camada-reflexo {
+  z-index: 6;
+  mix-blend-mode: screen;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.08) 28%,
+    transparent 62%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.carta:hover .camada-reflexo,
+.carta.em-inclinacao .camada-reflexo {
+  opacity: 1;
+}
+
+/* COMUM — Azul tranquilo acetinado */
+.carta[data-raridade="comum"] .camada-foil {
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(125, 211, 252, 0.22) 45%,
+    rgba(224, 242, 254, 0.28) 50%,
+    rgba(56, 189, 248, 0.16) 58%,
+    transparent 80%
+  );
+  background-size: 260% 260%;
+}
+
+.carta[data-raridade="comum"]:hover .camada-foil,
+body.auto-brilho-ativo .carta[data-raridade="comum"] .camada-foil {
+  opacity: 0.45;
+  animation: varredura-suave 6.5s ease-in-out infinite;
+}
+
+/* RARA — Verde esmeralda metálico */
+.carta[data-raridade="rara"] .camada-foil {
+  background: linear-gradient(
+    118deg,
+    transparent 16%,
+    rgba(16, 185, 129, 0.28) 38%,
+    rgba(209, 250, 229, 0.36) 50%,
+    rgba(52, 211, 153, 0.24) 62%,
+    transparent 84%
+  );
+  background-size: 250% 250%;
+}
+
+.carta[data-raridade="rara"]:hover .camada-foil,
+body.auto-brilho-ativo .carta[data-raridade="rara"] .camada-foil {
+  opacity: 0.58;
+  animation: varredura-suave 5.2s ease-in-out infinite;
+}
+
+/* ULTRA RARA — Roxo escuro imperial + prisma cracked-ice */
+.carta[data-raridade="ultra-rara"] .face-carta {
+  border-color: #9333ea;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(147, 51, 234, 0.62),
+    0 0 60px rgba(168, 85, 247, 0.24),
+    inset 0 0 0 1px rgba(233, 213, 255, 0.4);
+}
+
+.carta[data-raridade="ultra-rara"] .camada-textura {
+  opacity: 0.24;
+  background-image:
+    repeating-linear-gradient(
+      60deg,
+      rgba(216, 180, 254, 0.22) 0px,
+      rgba(216, 180, 254, 0.22) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(168, 85, 247, 0.24) 0px,
+      rgba(168, 85, 247, 0.24) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.55) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 62%, rgba(233, 213, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 52% 18%, rgba(244, 114, 182, 0.55) 0 1px, transparent 2px);
+}
+
+.carta[data-raridade="ultra-rara"] .camada-foil {
+  background: linear-gradient(
+    125deg,
+    transparent 12%,
+    rgba(168, 85, 247, 0.42) 30%,
+    rgba(232, 121, 249, 0.48) 44%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(56, 189, 248, 0.42) 58%,
+    rgba(126, 34, 206, 0.36) 72%,
+    transparent 88%
+  );
+  background-size: 280% 280%;
+}
+
+.carta[data-raridade="ultra-rara"]:hover .camada-foil,
+body.auto-brilho-ativo .carta[data-raridade="ultra-rara"] .camada-foil {
+  opacity: 0.78;
+  animation: prisma-imperial 4.2s linear infinite;
+}
+
+/* LENDÁRIA — Dourado imperial + raios sunburst + arco-íris */
+.carta[data-raridade="lendaria"] .face-carta {
+  border-color: #eab308;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.76),
+    0 0 38px rgba(234, 179, 8, 0.68),
+    0 0 70px rgba(251, 191, 36, 0.28),
+    inset 0 0 0 1px rgba(254, 240, 138, 0.65);
+}
+
+.carta[data-raridade="lendaria"] .camada-textura {
+  opacity: 0.28;
+  background-image:
+    repeating-conic-gradient(
+      from 0deg at 50% 42%,
+      rgba(254, 240, 138, 0.28) 0deg 6deg,
+      transparent 6deg 18deg
+    ),
+    radial-gradient(circle at 18% 26%, #fef08a 0 1.4px, transparent 2.5px),
+    radial-gradient(circle at 82% 20%, #ffffff 0 1.3px, transparent 2.4px),
+    radial-gradient(circle at 68% 72%, #fde047 0 1.6px, transparent 2.8px),
+    radial-gradient(circle at 28% 78%, #fef9c3 0 1.2px, transparent 2.3px);
+}
+
+.carta[data-raridade="lendaria"] .camada-foil {
+  background: linear-gradient(
+    125deg,
+    transparent 10%,
+    rgba(250, 204, 21, 0.5) 26%,
+    rgba(255, 255, 255, 0.62) 38%,
+    rgba(244, 114, 182, 0.36) 50%,
+    rgba(56, 189, 248, 0.4) 62%,
+    rgba(253, 224, 71, 0.58) 76%,
+    transparent 90%
+  );
+  background-size: 300% 300%;
+}
+
+.carta[data-raridade="lendaria"]:hover .camada-foil,
+body.auto-brilho-ativo .carta[data-raridade="lendaria"] .camada-foil {
+  opacity: 0.9;
+  animation: prisma-imperial 3.6s linear infinite;
+}
+
+/* BLOQUEADA — Brilho sombrio discreto */
+.carta[data-raridade="bloqueada"] .camada-foil {
+  background: linear-gradient(
+    125deg,
+    transparent 35%,
+    rgba(148, 163, 184, 0.14) 50%,
+    transparent 65%
+  );
+  background-size: 260% 260%;
+}
+
+body.auto-brilho-ativo .carta[data-raridade="bloqueada"] .camada-foil {
+  opacity: 0.42;
+  animation: varredura-suave 7.5s ease-in-out infinite;
+}
+
+/* Pulso sutil no aro colorido do selo A */
+.carta[data-raridade="lendaria"] .selo-a,
+.carta[data-raridade="ultra-rara"] .selo-a {
+  animation: girar-selo 6s linear infinite;
+}
+
+@keyframes varredura-suave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes prisma-imperial {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes girar-selo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.selo-a span {
+  animation: contra-girar-selo 6s linear infinite;
+}
+
+.carta[data-raridade="comum"] .selo-a span,
+.carta[data-raridade="rara"] .selo-a span {
+  animation: none;
+}
+
+@keyframes contra-girar-selo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}

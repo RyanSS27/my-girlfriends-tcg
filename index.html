@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Agathas — Álbum TCG</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/selo-a.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/cartas.css">
+  <link rel="stylesheet" href="css/efeitos-foil.css">
+  <link rel="stylesheet" href="css/modais-estudio.css">
+</head>
+<body class="auto-brilho-ativo">
+  <header class="cabecalho-principal">
+    <div class="marca-album">
+      <div class="selo-marca" aria-hidden="true"><span>A</span></div>
+      <div>
+        <h1 class="titulo-principal">As Várias Agathas</h1>
+        <p class="subtitulo-principal">Edição Especial Full-Art • Álbum Colecionável</p>
+      </div>
+    </div>
+
+    <div class="barra-controles">
+      <nav class="abas-navegacao" aria-label="Seções do álbum">
+        <button type="button" class="botao-aba ativa" data-aba="album">Álbum</button>
+        <button type="button" class="botao-aba" data-aba="estudio">Criar Carta</button>
+      </nav>
+      <button type="button" id="botao-auto-brilho" class="botao-auto-brilho ativo" aria-pressed="true">
+        Auto-Brilho: Ligado
+      </button>
+    </div>
+  </header>
+
+  <main class="conteudo-principal">
+    <!-- ABA: ÁLBUM -->
+    <section id="secao-album" class="secao-aba ativa">
+      <div class="barra-filtros">
+        <div class="grupo-filtro">
+          <label for="filtro-raridade">Raridade</label>
+          <select id="filtro-raridade">
+            <option value="todas">Todas</option>
+            <option value="comum">Comum</option>
+            <option value="rara">Rara</option>
+            <option value="ultra-rara">Ultra Rara</option>
+            <option value="lendaria">Lendária</option>
+            <option value="bloqueada">Próxima Expansão</option>
+            <option value="criadas">Criadas por você</option>
+          </select>
+        </div>
+
+        <div class="grupo-filtro">
+          <label for="filtro-categoria">Categoria</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas</option>
+          </select>
+        </div>
+
+        <span id="contador-cartas" class="contador-cartas">0 cartas</span>
+      </div>
+
+      <p class="dica-uso">Toque em qualquer carta para girar e ver a foto inteira no verso.</p>
+
+      <div id="grade-cartas" class="grade-cartas"></div>
+    </section>
+
+    <!-- ABA: ESTÚDIO DE CRIAÇÃO -->
+    <section id="secao-estudio" class="secao-aba">
+      <div class="envoltoria-estudio">
+        <div class="painel-formulario">
+          <h2 id="titulo-formulario">Transformar foto em carta</h2>
+          <p class="descricao-estudio">Suba uma imagem da galeria, escolha os detalhes e salve no seu álbum local.</p>
+
+          <form id="formulario-carta" class="formulario-carta">
+            <input type="hidden" id="campo-id-edicao" value="">
+
+            <div class="campo-grupo">
+              <label for="campo-foto">Foto da galeria</label>
+              <input type="file" id="campo-foto" accept="image/*">
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo-grupo">
+                <label for="campo-nome">Nome da carta</label>
+                <input type="text" id="campo-nome" maxlength="34" placeholder="Ex.: Agatha — Brisa da Praia" required>
+              </div>
+              <div class="campo-grupo">
+                <label for="campo-data">Data</label>
+                <input type="text" id="campo-data" maxlength="10" placeholder="28/12/2026">
+              </div>
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo-grupo">
+                <label for="campo-raridade">Raridade</label>
+                <select id="campo-raridade">
+                  <option value="comum">Comum (Azul)</option>
+                  <option value="rara" selected>Rara (Esmeralda)</option>
+                  <option value="ultra-rara">Ultra Rara (Roxo Imperial)</option>
+                  <option value="lendaria">Lendária (Dourado Imperial)</option>
+                </select>
+              </div>
+              <div class="campo-grupo">
+                <label for="campo-categoria">Categoria</label>
+                <select id="campo-categoria"></select>
+              </div>
+            </div>
+
+            <div class="linha-dupla">
+              <div class="campo-grupo">
+                <label for="campo-tipo">Tipo da carta</label>
+                <select id="campo-tipo">
+                  <option value="batalha">Batalha (ATK / DEF)</option>
+                  <option value="efeito-buff">Efeito — Buff</option>
+                  <option value="efeito-debuff">Efeito — Debuff</option>
+                </select>
+              </div>
+              <div class="campo-grupo">
+                <label for="campo-estrelas">Estrelas (1 a 5)</label>
+                <input type="number" id="campo-estrelas" min="1" max="5" value="3">
+              </div>
+            </div>
+
+            <div id="bloco-atributos-batalha" class="linha-dupla">
+              <div class="campo-grupo">
+                <label for="campo-ataque">ATK</label>
+                <input type="number" id="campo-ataque" min="0" max="9999" step="50" value="1800">
+              </div>
+              <div class="campo-grupo">
+                <label for="campo-defesa">DEF</label>
+                <input type="number" id="campo-defesa" min="0" max="9999" step="50" value="1600">
+              </div>
+            </div>
+
+            <div id="bloco-etiqueta-efeito" class="campo-grupo oculto">
+              <label for="campo-etiqueta-efeito">Resumo do efeito</label>
+              <input type="text" id="campo-etiqueta-efeito" maxlength="26" placeholder="Ex.: BUFF +999 MORAL">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-descricao">Descrição curta</label>
+              <textarea id="campo-descricao" rows="3" maxlength="165" placeholder="Descreva a habilidade ou a memória dessa versão dela..."></textarea>
+            </div>
+
+            <div class="separador-ajustes">Enquadramento da foto</div>
+
+            <div class="campo-controle">
+              <div class="rotulo-controle">
+                <label for="estudio-foco-x">Foco horizontal</label>
+                <span id="valor-estudio-foco-x">50%</span>
+              </div>
+              <input type="range" id="estudio-foco-x" min="0" max="100" value="50">
+            </div>
+
+            <div class="campo-controle">
+              <div class="rotulo-controle">
+                <label for="estudio-foco-y">Foco vertical</label>
+                <span id="valor-estudio-foco-y">25%</span>
+              </div>
+              <input type="range" id="estudio-foco-y" min="0" max="100" value="25">
+            </div>
+
+            <div class="campo-controle">
+              <div class="rotulo-controle">
+                <label for="estudio-zoom">Zoom</label>
+                <span id="valor-estudio-zoom">1.00x</span>
+              </div>
+              <input type="range" id="estudio-zoom" min="1" max="2.5" step="0.02" value="1">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="estudio-gradiente">Nível do gradiente escuro</label>
+              <select id="estudio-gradiente">
+                <option value="suave">Suave</option>
+                <option value="equilibrado" selected>Equilibrado</option>
+                <option value="forte">Forte</option>
+              </select>
+            </div>
+
+            <div class="acoes-formulario">
+              <button type="submit" id="botao-salvar-carta" class="botao-principal">Salvar no Álbum</button>
+              <button type="button" id="botao-baixar-previa" class="botao-secundario">Baixar PNG</button>
+              <button type="button" id="botao-limpar-estudio" class="botao-fantasma">Limpar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="painel-previa">
+          <h3>Prévia ao vivo</h3>
+          <div id="area-previa-estudio" class="area-previa-estudio"></div>
+        </div>
+      </div>
+
+      <div class="bloco-criadas">
+        <h3>Suas cartas salvas</h3>
+        <div id="lista-criadas" class="grade-cartas"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EXCLUSIVO DE AJUSTE FINO (CARTAS FIXAS) -->
+  <div id="modal-ajuste" class="modal-ajuste" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ajuste" hidden>
+    <div class="fundo-modal" data-fechar-modal="true"></div>
+    <div class="caixa-modal">
+      <button type="button" id="botao-fechar-modal" class="botao-fechar-modal" aria-label="Fechar">×</button>
+
+      <div class="area-carta-modal" id="area-carta-modal"></div>
+
+      <div class="painel-ajuste-modal">
+        <h2 id="titulo-modal-ajuste">Ajuste fino da carta</h2>
+        <p class="subtitulo-modal">Corrija o enquadramento e o gradiente antes de baixar em PNG.</p>
+
+        <div class="campo-controle">
+          <div class="rotulo-controle">
+            <label for="controle-foco-x">Foco horizontal</label>
+            <span id="valor-foco-x">50%</span>
+          </div>
+          <input type="range" id="controle-foco-x" min="0" max="100" value="50">
+        </div>
+
+        <div class="campo-controle">
+          <div class="rotulo-controle">
+            <label for="controle-foco-y">Foco vertical</label>
+            <span id="valor-foco-y">25%</span>
+          </div>
+          <input type="range" id="controle-foco-y" min="0" max="100" value="25">
+        </div>
+
+        <div class="campo-controle">
+          <div class="rotulo-controle">
+            <label for="controle-zoom">Zoom</label>
+            <span id="valor-zoom">1.00x</span>
+          </div>
+          <input type="range" id="controle-zoom" min="1" max="2.5" step="0.02" value="1">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="seletor-gradiente">Nível do gradiente escuro</label>
+          <select id="seletor-gradiente">
+            <option value="suave">Suave</option>
+            <option value="equilibrado">Equilibrado</option>
+            <option value="forte">Forte</option>
+          </select>
+        </div>
+
+        <div class="acoes-modal">
+          <button type="button" id="botao-baixar-modal" class="botao-principal">Baixar PNG</button>
+          <button type="button" id="botao-copiar-config" class="botao-secundario">Copiar config</button>
+          <button type="button" id="botao-restaurar-padrao" class="botao-fantasma">Restaurar padrão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aviso-flutuante" class="aviso-flutuante" role="status" aria-live="polite"></div>
+
+  <script src="data/cartas.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export-png.js"></script>
+  <script src="js/interacoes.js"></script>
+  <script src="js/modal-ajuste.js"></script>
+  <script src="js/estudio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
