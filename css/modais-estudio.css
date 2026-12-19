@@ -1,0 +1,237 @@
+/* MODAL DE AJUSTE FINO (APENAS CARTAS FIXAS) */
+.modal-ajuste {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modal-ajuste[hidden] {
+  display: none;
+}
+
+.fundo-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 4, 9, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.caixa-modal {
+  position: relative;
+  z-index: 2;
+  width: min(860px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: 28px;
+  align-items: center;
+  background: rgba(14, 15, 26, 0.96);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+}
+
+.botao-fechar-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.botao-fechar-modal:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.area-carta-modal {
+  display: flex;
+  justify-content: center;
+}
+
+.area-carta-modal .item-carta {
+  max-width: 300px;
+}
+
+.painel-ajuste-modal h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.subtitulo-modal {
+  font-size: 0.86rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 22px;
+}
+
+.campo-controle {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.rotulo-controle {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.rotulo-controle span {
+  font-family: var(--fonte-codigo);
+  color: #e9d5ff;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #a855f7;
+  cursor: pointer;
+}
+
+.acoes-modal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ABA ESTÚDIO DE CRIAÇÃO */
+.envoltoria-estudio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 360px);
+  gap: 28px;
+  align-items: start;
+}
+
+.painel-formulario,
+.painel-previa {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-sutil);
+  border-radius: var(--raio-painel);
+  padding: 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.painel-formulario h2,
+.painel-previa h3,
+.bloco-criadas h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.descricao-estudio {
+  font-size: 0.86rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 20px;
+}
+
+.formulario-carta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-grupo label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.campo-grupo input[type="file"] {
+  padding: 10px;
+  background: rgba(8, 9, 16, 0.85);
+  border: 1px dashed rgba(192, 132, 252, 0.45);
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 0.84rem;
+}
+
+.separador-ajustes {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda-sutil);
+  font-family: var(--fonte-codigo);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c084fc;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.painel-previa {
+  position: sticky;
+  top: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.area-previa-estudio {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.bloco-criadas {
+  margin-top: 38px;
+}
+
+.bloco-criadas h3 {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 860px) {
+  .envoltoria-estudio {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-previa {
+    position: static;
+  }
+
+  .caixa-modal {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .linha-dupla {
+    grid-template-columns: 1fr;
+  }
+}
