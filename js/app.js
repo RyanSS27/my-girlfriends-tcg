@@ -3,7 +3,7 @@
     abaAtiva: "album",
     filtroRaridade: "todas",
     filtroCategoria: "todas",
-    autoBrilho: true,
+    autoBrilho: false,
     urlsCriadas: {}
   };
 
